@@ -148,7 +148,7 @@ serve(async (req) => {
             ],
           },
         ],
-        max_tokens: 2000,
+        max_tokens: 4000,
       }),
     });
 
@@ -179,17 +179,40 @@ serve(async (req) => {
 
     const textContent = data.choices?.[0]?.message?.content || '';
     
+    // Clean up the response - remove markdown code blocks if present
+    let cleanedContent = textContent.trim();
+    
+    // Remove ```json or ``` wrapper if present
+    if (cleanedContent.startsWith('```json')) {
+      cleanedContent = cleanedContent.slice(7);
+    } else if (cleanedContent.startsWith('```')) {
+      cleanedContent = cleanedContent.slice(3);
+    }
+    if (cleanedContent.endsWith('```')) {
+      cleanedContent = cleanedContent.slice(0, -3);
+    }
+    cleanedContent = cleanedContent.trim();
+    
     // Extract JSON from response
-    const jsonMatch = textContent.match(/\{[\s\S]*\}/);
+    const jsonMatch = cleanedContent.match(/\{[\s\S]*\}/);
     if (jsonMatch) {
-      const result = JSON.parse(jsonMatch[0]);
-      console.log('Analysis parsed successfully');
-      return new Response(
-        JSON.stringify(result),
-        { headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
-      );
+      try {
+        const result = JSON.parse(jsonMatch[0]);
+        console.log('Analysis parsed successfully');
+        return new Response(
+          JSON.stringify(result),
+          { headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+        );
+      } catch (parseError) {
+        console.error('JSON parse error:', parseError);
+        console.error('Attempted to parse:', jsonMatch[0].substring(0, 500));
+        return new Response(
+          JSON.stringify({ error: 'Unable to parse analysis. The AI response was incomplete. Please try again.' }),
+          { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+        );
+      }
     } else {
-      console.error('Could not parse JSON from response:', textContent);
+      console.error('Could not find JSON in response:', cleanedContent.substring(0, 500));
       return new Response(
         JSON.stringify({ error: 'Unable to parse analysis response. Please try again.' }),
         { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
