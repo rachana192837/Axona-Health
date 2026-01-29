@@ -3,14 +3,17 @@ import {
   Brain, 
   AlertCircle, 
   BookOpen, 
-  Shield,
   TrendingUp,
-  FileText
+  FileText,
+  Stethoscope
 } from 'lucide-react';
 import { AnalysisResult } from '@/types/analysis';
 import { cn } from '@/lib/utils';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
+import { SequenceAssessmentCard } from '@/components/analysis/SequenceAssessmentCard';
+import { StructuralObservationsCard } from '@/components/analysis/StructuralObservationsCard';
+import { ConfidenceCard } from '@/components/analysis/ConfidenceCard';
 
 interface AnalysisResultsProps {
   analysis: AnalysisResult | null;
@@ -112,6 +115,12 @@ export function AnalysisResults({ analysis, isLoading }: AnalysisResultsProps) {
 
   const priorityStyles = getPriorityStyles(analysis.workflowGuidance?.priority);
 
+  // Get all limitations from both old and new format
+  const qualityLimitations = [
+    ...(analysis.qualityAssessment?.limitations || []),
+    ...(analysis.qualityAssessment?.technicalLimitations || []),
+  ];
+
   return (
     <div className="space-y-4 animate-fade-in">
       {/* Disclaimer */}
@@ -121,7 +130,8 @@ export function AnalysisResults({ analysis, isLoading }: AnalysisResultsProps) {
             <AlertCircle className="w-5 h-5 text-accent flex-shrink-0 mt-0.5" />
             <p className="text-sm text-foreground">
               <strong>Disclaimer:</strong> This analysis is for workflow and educational support only 
-              and does not constitute medical diagnosis or advice.
+              and does not constitute medical diagnosis or advice. All findings require correlation 
+              with clinical presentation and review by qualified radiologists.
             </p>
           </div>
         </CardContent>
@@ -145,6 +155,11 @@ export function AnalysisResults({ analysis, isLoading }: AnalysisResultsProps) {
         </CardContent>
       </Card>
 
+      {/* Sequence Assessment (New) */}
+      {analysis.sequenceAssessment && (
+        <SequenceAssessmentCard sequenceAssessment={analysis.sequenceAssessment} />
+      )}
+
       {/* Quality Assessment */}
       <Card className="glass-card">
         <CardHeader className="pb-3">
@@ -162,21 +177,35 @@ export function AnalysisResults({ analysis, isLoading }: AnalysisResultsProps) {
               </span>
             </div>
             <div className="p-3 rounded-lg bg-muted/50">
-              <span className="font-medium text-foreground block mb-1">Contrast</span>
+              <span className="font-medium text-foreground block mb-1">Contrast/Signal</span>
               <span className="text-muted-foreground">
                 {analysis.qualityAssessment?.contrastConsistency}
               </span>
             </div>
           </div>
           
-          {analysis.qualityAssessment?.limitations && 
-           analysis.qualityAssessment.limitations.length > 0 && (
+          {qualityLimitations.length > 0 && (
             <div className="p-3 rounded-lg bg-warning/10 border border-warning/20">
-              <p className="font-medium text-warning text-xs mb-2">Limitations:</p>
+              <p className="font-medium text-warning text-xs mb-2">Technical Limitations:</p>
               <ul className="text-xs text-foreground space-y-1">
-                {analysis.qualityAssessment.limitations.map((item, idx) => (
+                {qualityLimitations.map((item, idx) => (
                   <li key={idx} className="flex items-start gap-2">
                     <span className="text-warning">•</span>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {analysis.qualityAssessment?.artifactsPresent && 
+           analysis.qualityAssessment.artifactsPresent.length > 0 && (
+            <div className="p-3 rounded-lg bg-muted/50">
+              <p className="font-medium text-foreground text-xs mb-2">Artifacts Detected:</p>
+              <ul className="text-xs text-muted-foreground space-y-1">
+                {analysis.qualityAssessment.artifactsPresent.map((item, idx) => (
+                  <li key={idx} className="flex items-start gap-2">
+                    <span className="text-accent">•</span>
                     {item}
                   </li>
                 ))}
@@ -187,60 +216,9 @@ export function AnalysisResults({ analysis, isLoading }: AnalysisResultsProps) {
       </Card>
 
       {/* Structural Observations */}
-      <Card className="glass-card">
-        <CardHeader className="pb-3">
-          <CardTitle className="text-base flex items-center gap-2">
-            <Brain className="w-5 h-5 text-accent" />
-            Structural Observations
-          </CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          {analysis.structuralObservations?.asymmetries && 
-           analysis.structuralObservations.asymmetries.length > 0 && (
-            <div>
-              <p className="font-medium text-foreground text-sm mb-2">Asymmetries:</p>
-              <ul className="text-sm text-muted-foreground space-y-1">
-                {analysis.structuralObservations.asymmetries.map((item, idx) => (
-                  <li key={idx} className="flex items-start gap-2">
-                    <span className="text-accent">•</span>
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-          
-          {analysis.structuralObservations?.intensityVariations && 
-           analysis.structuralObservations.intensityVariations.length > 0 && (
-            <div>
-              <p className="font-medium text-foreground text-sm mb-2">Intensity Variations:</p>
-              <ul className="text-sm text-muted-foreground space-y-1">
-                {analysis.structuralObservations.intensityVariations.map((item, idx) => (
-                  <li key={idx} className="flex items-start gap-2">
-                    <span className="text-accent">•</span>
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-          
-          {analysis.structuralObservations?.spatialFeatures && 
-           analysis.structuralObservations.spatialFeatures.length > 0 && (
-            <div>
-              <p className="font-medium text-foreground text-sm mb-2">Spatial Features:</p>
-              <ul className="text-sm text-muted-foreground space-y-1">
-                {analysis.structuralObservations.spatialFeatures.map((item, idx) => (
-                  <li key={idx} className="flex items-start gap-2">
-                    <span className="text-accent">•</span>
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-        </CardContent>
-      </Card>
+      {analysis.structuralObservations && (
+        <StructuralObservationsCard observations={analysis.structuralObservations} />
+      )}
 
       {/* Workflow Recommendations */}
       {analysis.workflowGuidance?.recommendations && 
@@ -251,7 +229,7 @@ export function AnalysisResults({ analysis, isLoading }: AnalysisResultsProps) {
               Workflow Recommendations
             </CardTitle>
           </CardHeader>
-          <CardContent>
+          <CardContent className="space-y-4">
             <ul className="space-y-2">
               {analysis.workflowGuidance.recommendations.map((item, idx) => (
                 <li key={idx} className="flex items-start gap-3 text-sm">
@@ -260,6 +238,24 @@ export function AnalysisResults({ analysis, isLoading }: AnalysisResultsProps) {
                 </li>
               ))}
             </ul>
+
+            {analysis.workflowGuidance.additionalImagingConsiderations && 
+             analysis.workflowGuidance.additionalImagingConsiderations.length > 0 && (
+              <div className="p-3 rounded-lg bg-muted/50">
+                <p className="font-medium text-foreground text-xs mb-2 flex items-center gap-2">
+                  <Stethoscope className="w-4 h-4" />
+                  Additional Imaging Considerations:
+                </p>
+                <ul className="text-xs text-muted-foreground space-y-1">
+                  {analysis.workflowGuidance.additionalImagingConsiderations.map((item, idx) => (
+                    <li key={idx} className="flex items-start gap-2">
+                      <span className="text-accent">•</span>
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </CardContent>
         </Card>
       )}
@@ -287,25 +283,12 @@ export function AnalysisResults({ analysis, isLoading }: AnalysisResultsProps) {
       )}
 
       {/* Confidence Level */}
-      <Card className="glass-card">
-        <CardHeader className="pb-3">
-          <CardTitle className="text-base flex items-center gap-2">
-            <Shield className="w-5 h-5 text-muted-foreground" />
-            Confidence & Limitations
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          <div className="flex items-center gap-2 mb-2">
-            <span className="font-medium text-foreground text-sm">Overall Confidence:</span>
-            <Badge variant="outline" className="text-xs">
-              {analysis.confidenceLevel?.overall}
-            </Badge>
-          </div>
-          <p className="text-sm text-muted-foreground">
-            {analysis.confidenceLevel?.limitations}
-          </p>
-        </CardContent>
-      </Card>
+      {analysis.confidenceLevel && (
+        <ConfidenceCard 
+          confidenceLevel={analysis.confidenceLevel}
+          uncertaintyStatement={analysis.uncertaintyStatement}
+        />
+      )}
     </div>
   );
 }

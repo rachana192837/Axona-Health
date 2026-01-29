@@ -1,33 +1,73 @@
+export interface SequenceAssessment {
+  likelySequence: string;
+  contrastStatus: string;
+  sequenceConfidence: 'High' | 'Medium' | 'Low';
+  sequenceLimitations: string;
+}
+
 export interface QualityAssessment {
   scanClarity: string;
   contrastConsistency: string;
-  limitations: string[];
+  limitations?: string[]; // deprecated, kept for backwards compatibility
+  technicalLimitations?: string[];
+  artifactsPresent?: string[];
+}
+
+export interface SignalAbnormalities {
+  findings: string[];
+  characteristics: string[];
+  locationContext: string;
+}
+
+export interface MassEffect {
+  midlineShift: string;
+  ventricularEffect: string;
+  sulcalEffacement: string;
+}
+
+export interface SurroundingChanges {
+  edema: string;
+  herniationRisk: 'Low' | 'Moderate' | 'Elevated';
 }
 
 export interface StructuralObservations {
-  asymmetries: string[];
-  intensityVariations: string[];
-  spatialFeatures: string[];
+  asymmetries?: string[] | { findings: string[]; significance: string };
+  intensityVariations?: string[]; // deprecated
+  spatialFeatures?: string[]; // deprecated
+  signalAbnormalities?: SignalAbnormalities;
+  massEffect?: MassEffect;
+  surroundingChanges?: SurroundingChanges;
 }
 
 export interface WorkflowGuidance {
   priority: 'Low' | 'Medium' | 'High';
   rationale: string;
   recommendations: string[];
+  additionalImagingConsiderations?: string[];
+}
+
+export interface ObservationConfidence {
+  anatomicalFindings: 'High' | 'Medium' | 'Low';
+  signalInterpretation: 'High' | 'Medium' | 'Low';
+  workflowRecommendation: 'High' | 'Medium' | 'Low';
 }
 
 export interface ConfidenceLevel {
   overall: 'High' | 'Medium' | 'Low';
   limitations: string;
+  observationConfidence?: ObservationConfidence;
+  clinicalCorrelation?: string;
 }
 
 export interface AnalysisResult {
   imageType?: string;
+  sequenceAssessment?: SequenceAssessment;
   qualityAssessment?: QualityAssessment;
   structuralObservations?: StructuralObservations;
   workflowGuidance?: WorkflowGuidance;
   educationalInsights?: string[];
   confidenceLevel?: ConfidenceLevel;
+  uncertaintyStatement?: string;
   error?: string;
 }
 
