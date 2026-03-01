@@ -1,73 +1,153 @@
-# Welcome to your Lovable project
+Axona Health
 
-## Project info
+AI-Assisted Brain MRI Workflow & Educational Support Platform
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+📌 Overview
 
-## How can I edit this code?
+Axona Health is a prototype AI-assisted workflow and educational support system designed to help streamline the first-pass review of brain MRI scans.
 
-There are several ways of editing your application.
+Rather than diagnosing medical conditions, the platform focuses on:
 
-**Use Lovable**
+Image quality assessment
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
+Structural pattern observation
 
-Changes made via Lovable will be committed automatically to this repo.
+Workflow prioritization guidance
 
-**Use your preferred IDE**
+Educational insights for early-career clinicians
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+The system is designed strictly as a decision-support tool, ensuring that all clinical judgments remain with licensed medical professionals.
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+🚨 Problem Statement
 
-Follow these steps:
+Healthcare systems often face delays in reviewing brain MRI scans due to:
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+Imaging backlogs
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+Staffing shortages
 
-# Step 3: Install the necessary dependencies.
-npm i
+Inconsistent first-pass review processes
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
-```
+These delays can significantly impact patients with serious neurological conditions. Early prioritization and structured workflow support can help reduce bottlenecks and improve operational efficiency.
 
-**Edit a file directly in GitHub**
+💡 Our Solution
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+Axona Health provides a structured analysis workflow that:
 
-**Use GitHub Codespaces**
+Accepts brain MRI image uploads
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+Evaluates image usability and visual characteristics
 
-## What technologies are used for this project?
+Generates structured workflow priority guidance
 
-This project is built with:
+Provides educational explanations for clinicians
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+Displays transparent confidence and system limitations
 
-## How can I deploy this project?
+The prototype simulates AI-driven structured outputs to demonstrate workflow optimization in a clinical setting.
 
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
+🛠 Tech Stack
 
-## Can I connect a custom domain to my Lovable project?
+Frontend
 
-Yes, you can!
+React
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+HTML / CSS
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+Component-based state management
+
+Backend
+
+Node.js / Express (or applicable backend)
+
+API-based structured JSON responses
+
+Security
+
+In-session image processing
+
+TLS/HTTPS encryption
+
+No long-term image storage by default
+
+⚙️ How It Works
+
+User uploads a brain MRI image via drag-and-drop or file selection.
+
+The image is validated for format and size.
+
+The system processes the request and returns a structured JSON response including:
+
+Image Quality Assessment
+
+Structural Observations
+
+Workflow Priority Level (Low / Medium / High)
+
+Educational Insight
+
+Confidence Score
+
+The results are displayed alongside the uploaded image for side-by-side review.
+
+🧪 Prototype Disclaimer
+
+This is a hackathon prototype intended to demonstrate workflow support and structured analysis concepts.
+
+The system does NOT diagnose medical conditions.
+
+The outputs are simulated / logic-based for demonstration purposes.
+
+It is not intended for clinical deployment in its current form.
+
+🎯 Target Users
+
+Radiology departments
+
+Healthcare administrators
+
+Early-career clinicians
+
+Medical students
+
+🔐 Data & Privacy
+
+No patient-identifiable information is required.
+
+Images are processed securely.
+
+No third-party tracking is attached to image data.
+
+Users may delete uploads and associated records.
+
+Designed with GDPR/DSGVO data minimization principles in mind.
+
+🚀 Future Improvements
+
+Integration with validated MRI datasets
+
+PACS system compatibility
+
+Improved confidence calibration
+
+Expanded educational modules
+
+Role-based access (Administrator vs Trainee)
+
+Clinical validation partnerships
+
+📈 Value Proposition
+
+Reduces MRI review bottlenecks
+
+Standardizes first-pass review
+
+Supports clinician learning
+
+Maintains ethical boundaries
+
+Preserves human decision authority
+
+👥 Team Vision
+
+Our goal is to reduce unnecessary workflow delays in MRI review processes and support clinicians through structured, ethical AI assistance — ensuring that no family experiences preventable delays in critical neurological care.
